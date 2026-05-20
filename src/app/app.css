@@ -1,0 +1,18 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+main {
+    margin-top: 76px;
+}
+
+.paisaje-contenedor {
+    width: 100%;
+    height: calc(100vh - 76px);
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(to top, #87ceeb 0%, #dff6ff 100%);
+}
