@@ -1,26 +1,39 @@
 import { Component, inject } from '@angular/core';
-import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { Route, Router } from '@angular/router';
+import { AutoRespondeDTO } from '../../models/auth.model';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  standalone: true,
+  imports: [ReactiveFormsModule, FormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
 export class Login {
-  private fb = inject(FormBuilder);
+  private http = inject(HttpClient);
+  private router = inject(Router);
 
-  loginForm = this.fb.group({
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', Validators.required],
-  });
+  private urlApi = 'https://localhost:5001/api/auth/login';
 
-  onSubmit() {
-    if (this.loginForm.valid) {
-      const { email, password } = this.loginForm.value;
-      // Aquí puedes agregar la lógica para enviar los datos al backend
-      console.log('Email:', email);
-      console.log('Password:', password);
-    }
+  credenciales ={
+    email: '',
+    password: ''
+  };
+
+  alEntrar(){
+    this.http.post<AutoRespondeDTO>(this.urlApi, this.credenciales).subscribe({
+      next: (repuesta) => {
+        if(typeof window !== 'undefined'){
+          localStorage.setItem('token', repuesta.token);
+          this.router.navigate(['/portada']);
+        }
+      }, error: (error) => {
+        alert('Error al iniciar sesión');
+        console.error('Error al iniciar sesión', error);
+      }
+    })
   }
+ 
 }
