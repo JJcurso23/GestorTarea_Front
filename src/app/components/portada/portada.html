@@ -1,0 +1,57 @@
+<div class="pantalla-pergamino">
+    <header class="barra-navegacion">
+        <div class="logo" > 🔮 GestorTarea: Ingenería Mágica</div>
+        <div class="usuario-info">
+            <span>Mago Activo: Alumno&#64;academia.com</span>
+            <button class="btn-desconexion">Cerrar Grimorio</button>
+        </div>
+    </header>
+
+    <main class="tablero-contenedor">
+        <section class="zona-creacion">
+            <h2>Invocacion de Tarea></h2>
+            <form class="formulario-magico">
+                <div class="grupo-campo">
+                    <label>Nombre del Encantamiento</label>
+                    <input type="text" [(ngModel)]="nuevaTarea.titulo" name="titulo" placeholder="Ej. Refactorizar Api..." />
+                </div>
+
+                <div class="grupo-campo">
+                    <label>Tipo de Magia</label>
+                    <select [(ngModel)]="nuevaTarea.tipo" name="tipo">
+                        <option>Tarea Simple 📜</option>
+                        <option>Tarea Urgente ⚡</option>
+                        <option>Tarea Recurrente 🔄</option>
+                    </select>
+                </div>
+
+                <button type="button" class="bttn-invocar" (click)="invocarHechizo()">Añadir al Grimorio</button>
+            </form>
+        </section>
+
+        <section class="zona-listado">
+            <h2>Tus Hechizos Activos</h2>
+
+            <div class="rejilla-tareas">
+                <div class="tarjeta-tarea estado-pendiente">
+                    <span class="etiqueta-tipo">Tarea Urgente</span>
+                    <h3>Finalizar UI Codigo</h3>
+                    <p>Implementar los filtros de distorision ene el lienzo principal</p>
+                    <div class="pie-tarjeta">
+                        <span class="fecha">25/05/2026</span>
+                        <button class="btn-disolver">Disolver</button>
+                    </div>
+                </div>
+                <div class="tarjeta-tarea estado-progreso">
+                    <span class="etiqueta-tipo">Tarea Simple</span>
+                    <h3>Migracion de Base de Datos</h3>
+                    <p>Sincronizar las tablas con el servidor</p>
+                    <div class="pie-tarjeta">
+                        <span class="fecha">30/05/2026</span>
+                        <button class="btn-disolver">Disolver</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
