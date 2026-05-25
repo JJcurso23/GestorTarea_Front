@@ -7,6 +7,6 @@ import { authGuard } from './services/auth-guard';
 export const routes: Routes = [
     {path: 'login', component: Login},
     {path: 'admin', component: Admin, canActivate: [authGuard]},
-    {path: 'Portada', component: Portada, canActivate: [authGuard]},
-    {path: '', redirectTo: 'Portada', pathMatch: 'full'},
+    {path: 'portada', component: Portada, canActivate: [authGuard]},
+    {path: '', redirectTo: 'portada', pathMatch: 'full'},
 ];
