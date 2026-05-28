@@ -1,0 +1,17 @@
+<section class="board-col">
+    <div class="col-header" [class]="'col-header--' + tipo">
+        <span class="col-icon">{{icono}}</span>
+        <h2 class="col-title">{{titulo}}</h2>
+        <span class="col-count">{{tareas.length}}</span>
+    </div>
+
+    <div class="col-cards">
+        @for (tarea of tareas; track tarea.id) {
+            <app-tarea-card [tarea]="tarea" />
+            <p>{{tarea.titulo}}</p>
+        }
+        @if (tareas.length === 0) {
+            <p class="col-empty">EL pergamino esta en blanco...</p>
+        }
+    </div>
+</section>

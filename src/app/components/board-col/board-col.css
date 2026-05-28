@@ -1,0 +1,61 @@
+.board-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.col-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 0.5px solid #d4af6a;
+}
+
+.col-header--activa    { background: rgba(107, 79, 160, 0.06); }
+.col-header--completada{ background: rgba(40, 100, 40, 0.06);  }
+.col-header--cancelada { background: rgba(139, 32, 32, 0.06);  }
+
+.col-icon {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.col-title {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #1a1228;
+  flex: 1;
+}
+
+.col-count {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  background: rgba(184, 149, 58, 0.15);
+  color: #b8953a;
+  border: 0.5px solid #d4af6a;
+  border-radius: 20px;
+  padding: 2px 8px;
+}
+
+.col-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: calc(100vh - 180px);  /* ocupa el alto disponible */
+  padding-right: 4px;
+}
+
+.col-empty {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  opacity: 0.4;
+  text-align: center;
+  padding: 24px 0;
+}
