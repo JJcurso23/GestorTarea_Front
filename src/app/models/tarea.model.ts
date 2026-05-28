@@ -10,6 +10,7 @@ export enum EstadoTarea {
   Pendiente = 'Pendiente',
   EnProgreso = 'EnProgreso',
   Completada = 'Completada',
+  Urgente = 'Urgente',
   Cancelada = 'Cancelada',
   Vencida = 'Vencida',
 }

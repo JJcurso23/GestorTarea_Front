@@ -1,2 +1,11 @@
-/* You can add global styles to this file, and also import other style files */
-@import 'bootstrap/dist/css/bootstrap.min.css';
+:root{
+    --ink: #1a1228; /* texto principal */
+    --parch: #f5f0e8; /* fondo de cards*/
+    --parch2: #e4cca5; /* fondo de cards mas claro*/
+    --gold: #b8953a; /* bordes y labels*/
+    --gold2: #d4af6a; /*version mas clara del oro*/
+    --rune: #6b4fa0; /* acento activo/seleccionada*/
+    --rune2: #9b7fd4; /*rune mas claro*/
+    --mist: #a8c4d4; /*estado pendiente*/
+    --danger: #8b2020; /*urgente*/
+}
