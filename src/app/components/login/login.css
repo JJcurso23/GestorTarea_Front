@@ -1,7 +1,10 @@
+
 .login-viewport{
     display: flex;
-    justify-content: center; /* Centra horizontalmente */
+    justify-content: center; 
     align-items: center;
+    /* background: var(--parch); */
+    height: 100vh;
 }
 .login-viewport .login-container{
     background-color: #fff;
@@ -14,6 +17,195 @@
 .login-viewport .login-container h2{
     text-align: center;
     margin-bottom: 20px;
+}
+.tarjeta-login{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    /* background: var(--parch); */
+}
+
+h2{
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--ink);
+}
+
+label{
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--ink);
+}
+.grupo-campo{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.grupo-campo label{
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--ink);
+}
+
+.grupo-campo input{
+    padding: 8px;
+    border: 0.7px solid var(--gold2);
+    border-radius: 4px;
+}
+
+.grupo-contrase{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     
+}
+
+.grupo-contrase label{
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--ink);
+    cursor:pointer;
+    align-items: center;
+}
+
+.grupo-contrase a:hover{
+    color: var(--rune2);
+}
+.grupo-contrase input{
+    padding: 8px;
+    border: 0.7px solid var(--gold2);
+    border-radius: 4px;
+}
+.btn-magico{
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    background: var(--ink);
+    border: 0.7px solid var(--gold2);
+    cursor:pointer;
+    color: var(--gold2);
+}
+
+.btn-magico:hover {
+  background: rgba(184, 149, 58, 0.08);
+  color:var(--ink)
+}
+
+/* .Capa-Base {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -999;
+    pointer-events: none;
+    background-color: #eaddcf;
+    overflow: hidden;
+} */
+
+.ink-gradients {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 40% 40%, rgba(45, 50, 56, 0.6), transparent 30%),
+        radial-gradient(circle at 70% 30%, rgba(20, 24, 28, 0.4), transparent 30%),
+        radial-gradient(circle at 30% 70%, rgba(80, 88, 97, 0.5), transparent 35%),
+        radial-gradient(circle at 20% 20%, rgba(65, 71, 78, 0.5), transparent 40%);
+    filter: blur(40px);
+    animation: inkFlow 5s ease-in-out infinite alternate;
     
+}
+
+.paper-texture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    filter: grayscale(100%) contrast(120%); /* El 120% arreglado */
+    opacity: 0.15;
+    mix-blend-mode: multiply;
+}
+
+.Capa-Base {
+    position:fixed;
+    top:0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -999;
+    pointer-events: none;
+    background-color: #eaddcf;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.circulo-magico {
+    width: 90vmin; /* Escala con la pantalla, manteniéndose grande sin romper el layout */
+    height: 90vmin;
+    opacity: 0.35; /* Suave para no distraer demasiado la vista del login */
+    transform: rotate(0deg);
+    animation: rotacionLenta 60s linear infinite; /* Un giro muuuuy lento de fondo */
+}
+
+/* 3. La magia del dibujo */
+.circulo-magico circle,
+.circulo-magico polygon,
+.circulo-magico polyline,
+.circulo-magico path,
+.circulo-magico line {
+    fill: none;
+    stroke: var(--ink); /* Integración total con tu paleta */
+    stroke-width: 1.5;
+    
+    /* El truco del trazado: lo ocultamos todo desplazando la línea entera */
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    
+    /* Animación hacia el estado dibujado (forwards lo deja visible al terminar) */
+    animation: trazarHechizo 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* 4. Secuenciación: Hacemos que se dibuje por partes, de fuera hacia dentro */
+.circulo-magico circle:nth-of-type(1) { animation-delay: 0s; }
+.circulo-magico circle:nth-of-type(2) { animation-delay: 0.3s; }
+.circulo-magico polygon:nth-of-type(1) { animation-delay: 0.7s; }
+.circulo-magico polygon:nth-of-type(2) { animation-delay: 1.1s; }
+.circulo-magico circle:nth-of-type(3) { animation-delay: 1.5s; }
+.circulo-magico circle:nth-of-type(4) { animation-delay: 1.8s; }
+.circulo-magico polyline:nth-of-type(3) {animation-delay: 2.5s; }
+.circulo-magico path:nth-of-type(3) {animation-delay: 1.3s;}
+.circulo-magico line { animation-delay: 2.2s; stroke-width: 1; opacity: 0.5; }
+
+/* --- Animaciones Keyframes --- */
+@keyframes trazarHechizo {
+    to {
+        stroke-dashoffset: 0; /* Devuelve el trazo a su posición original, haciéndolo visible */
+    }
+}
+
+@keyframes rotacionLenta {
+    to {
+        transform: rotate(360deg);
+        /* transform: rotate(0deg); */
+    }
+}
+
+@keyframes inkFlow {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    50% { transform: translate(-5%, 8%) scale(1.1) rotate(2deg); }
+    100% { transform: translate(8%, -5%) scale(1.05) rotate(-2deg); }
 }
