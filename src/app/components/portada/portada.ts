@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import { GrimoireHeader } from '../../components/grimoire-header/grimoire-header';
+import { BoardCol } from '../../components/board-col/board-col';
+import { TareaService } from '../../services/tarea.service';
 
 @Component({
   selector: 'app-portada',
-  imports: [CommonModule, FormsModule],
+  imports: [GrimoireHeader, BoardCol],
   templateUrl: './portada.html',
   styleUrl: './portada.css',
 })
@@ -15,6 +16,11 @@ export class Portada {
     fecha: ''
   };
 
+  tareaService = inject(TareaService);
+
+  ngOnInit() {
+    this.tareaService.cargarTareas();   // carga al entrar
+  }
   invocarHechizo(){
     console.log('¡Hechizo invocado!', this.nuevaTarea);
   }

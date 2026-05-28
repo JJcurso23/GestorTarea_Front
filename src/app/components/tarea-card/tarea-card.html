@@ -1,6 +1,19 @@
-<article>
-    <p>{{ title }}</p>
-    <span>Mi primera prueba</span>
-    <span>Mi segunda prueba</span>
-    <button [disabled]="true" class = "btn btn-success btn-sm">Click me</button>
-</article>  
+<article class="spell-card">
+    <div class="spell-card-type">
+        {{getTipoIcono(tarea.tipoTarea)}} Hechizo {{tarea.tipoTarea}}
+    </div>
+
+    <h2 class="spell-card-title">{{tarea.titulo}}</h2>
+    @if (tarea.descripcion) {
+        <p class="spell-card-desc">{{tarea.descripcion}}</p>
+    }
+    <div class="spell-card-footer">
+        <span [class]="'spell-badge ' + getBadgeClass(tarea.estado)">
+            {{tarea.estado}}
+        </span>
+        <span class="spell-card-date">
+            {{tarea.fechaLimite | date: 'dd MMMM'}}
+        </span>
+    </div>
+
+</article>
