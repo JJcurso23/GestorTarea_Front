@@ -1,7 +1,7 @@
-import {Injectable, inject, signal} from '@angular/core';
+import {Injectable, computed, inject, signal} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import { TareaDto   } from '../models/tarea.model'; 
-import { response } from 'express';
+import { AuthService } from './auth.service';
 
 @Injectable({
     providedIn: 'root',
@@ -9,6 +9,7 @@ import { response } from 'express';
 
 export class TareaService {
     private http = inject(HttpClient);
+    private auth = inject(AuthService);
     //URL
     private apiUrl = 'https://localhost:5001/api/tareas';
 
@@ -18,11 +19,32 @@ export class TareaService {
 
     error = signal<string | null>(null);
 
-    ObtenerTates(): void {
+    pendientes = computed(() =>
+        this.tareas()
+        .filter(t => t.estado === 'Pendiente' || t.estado === 'EnProgreso')
+        .sort((a,b) => 
+            new Date(a.fechaLimite).getTime() - new Date(b.fechaLimite).getTime())
+    );
+    completadas = computed(() =>
+        this.tareas()
+        .filter(t => t.estado === 'Completada')
+        .sort((a,b) => 
+            new Date(a.fechaLimite).getTime() - new Date(b.fechaLimite).getTime())
+    );
+    canceladas = computed(() =>
+        this.tareas()
+        .filter(t => t.estado === 'Cancelada' || t.estado === 'Vencida')
+        .sort((a,b) => 
+            new Date(a.fechaLimite).getTime() - new Date(b.fechaLimite).getTime())
+    );
+
+
+    cargarTareas(): void {
         this.cargando.set(true);
-        this.http.get<TareaDto[]>(this.apiUrl).subscribe({
+        this.http.get<any>(this.apiUrl).subscribe({
             next: (response) => {
-                this.tareas.set(response);
+                const lista = Array.isArray(response) ? response : response.items ?? [];
+                this.tareas.set(lista);
                 this.cargando.set(false);
             },
             error: (error) => {
