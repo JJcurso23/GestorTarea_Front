@@ -32,9 +32,9 @@ export class Portada {
     this.tareaService.crearTarea({
       titulo: this.nuevaTarea.titulo,
       descripcion: this.nuevaTarea.descripcion,
-      TipoTarea: this.nuevaTarea.TipoTarea,
-      FechaLimite: new Date(this.nuevaTarea.FechaLimite),
-      Estado: this.nuevaTarea.Estado
+      tipoTarea: this.nuevaTarea.TipoTarea,
+      fechaLimite: new Date(this.nuevaTarea.FechaLimite),
+      estado: this.nuevaTarea.Estado
     })?.subscribe({
       next: () => {
         this.nuevatarea_cerrar();
