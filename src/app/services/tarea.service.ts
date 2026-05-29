@@ -1,7 +1,10 @@
 import {Injectable, computed, inject, signal} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpHeaders} from '@angular/common/http';
 import { TareaDto   } from '../models/tarea.model'; 
 import { AuthService } from './auth.service';
+import { catchError, of, tap } from 'rxjs';
+import { Token } from '@angular/compiler';
+import { log } from 'console';
 
 @Injectable({
     providedIn: 'root',
@@ -41,7 +44,7 @@ export class TareaService {
 
     cargarTareas(): void {
         this.cargando.set(true);
-        this.http.get<any>(this.apiUrl).subscribe({
+        this.http.get<any>(`${this.apiUrl}/?pagina=1&porPagina=20`).subscribe({
             next: (response) => {
                 const lista = Array.isArray(response) ? response : response.items ?? [];
                 this.tareas.set(lista);
@@ -52,5 +55,21 @@ export class TareaService {
                 this.cargando.set(false);
             },
         });
+    }
+    crearTarea(dto: { titulo: string; descripcion: string; TipoTarea: string; FechaLimite: Date; Estado: string }) {
+        const token = this.auth.getToken();
+
+        console.log('Token:', token);
+        const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+        console.log('Headers:', headers);
+
+        
+        return this.http.post(this.apiUrl, dto, { headers }).pipe(
+            tap(() => this.cargarTareas()),
+            catchError(err => {
+                console.error('Error al crear tarea:', err);
+                return of(null);
+            })
+        );
     }
 }

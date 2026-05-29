@@ -1,5 +1,30 @@
 <app-grimoire-header />
 
+<div class="Crear-Tarea">
+  <button class="btn-CrearTarea" (click)="nuevatarea_abrir()">Crear Tarea</button> 
+ 
+   @if (modelAbierto()) {
+    <div class="overlay" (click)="nuevatarea_cerrar()">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <button class="cerrar" (click)="nuevatarea_cerrar()">X</button>
+        <h2>Nuevo registro</h2>
+        <form (ngSubmit)="onSubmit()">
+          <input type="text" [(ngModel)]="nuevaTarea.titulo" name="titulo" placeholder="Titulo:">
+          <input type="text" [(ngModel)]="nuevaTarea.descripcion" name="Descrip" placeholder="Descripcion:">
+          <input type="date" [(ngModel)]="nuevaTarea.FechaLimite" name="FechaLimite" placeholder="FechaLimite">
+          <select [(ngModel)]="nuevaTarea.TipoTarea" name="TipoTarea" >
+            <option value="Simple"> Tarea Simple</option>
+            <option value="Urgente"> Tarea Urgente</option>
+            <option value="Pomodoro"> Tarea Pomodoro</option>
+          </select>
+          <!-- <input type="email" placeholder="email"> -->
+          <button type="submit">Crear</button>
+        </form>
+      </div>
+    </div>
+   }
+</div>
+
 <div class="board">
   <app-board-col
     titulo="Hechizos activos"

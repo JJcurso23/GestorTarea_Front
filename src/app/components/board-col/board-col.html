@@ -8,7 +8,7 @@
     <div class="col-cards">
         @for (tarea of tareas; track tarea.id) {
             <app-tarea-card [tarea]="tarea" />
-            <p>{{tarea.titulo}}</p>
+            <!-- <p>{{tarea.titulo}}</p> -->
         }
         @if (tareas.length === 0) {
             <p class="col-empty">EL pergamino esta en blanco...</p>
