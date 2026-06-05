@@ -1,4 +1,18 @@
-<article class="spell-card">
+<article class="spell-card" [class.is-urgente]="esUrgente" [class.is-terminal]="esTerminal">
+    @if (esUrgente && !esTerminal) {
+        <div class="urgent-flag">⚠ Urgente</div>
+    }
+
+    @if (esTerminal) {
+        <button
+            type="button"
+            class="reopen-wheel"
+            (click)="onReabrir()"
+            title="Reabrir y volver a Hechizos activos">
+            <span class="reopen-wheel__icon">↺</span>
+        </button>
+    }
+
     <div class="spell-card-type">
         {{getTipoIcono(tarea.tipoTarea)}} Hechizo {{tarea.tipoTarea}}
     </div>
@@ -6,6 +20,9 @@
     <h2 class="spell-card-title">{{tarea.titulo}}</h2>
     @if (tarea.descripcion) {
         <p class="spell-card-desc">{{tarea.descripcion}}</p>
+    }
+    @if (mostrarPropietario) {
+        <p class="spell-card-owner">👤 Usuario #{{tarea.usuarioID}}</p>
     }
     <div class="spell-card-footer">
         <span [class]="'spell-badge ' + getBadgeClass(tarea.estado)">
@@ -16,4 +33,19 @@
         </span>
     </div>
 
+    @if (!esTerminal) {
+        <div class="spell-card-actions spell-card-actions--primary">
+            <button type="button" class="btn-completar" (click)="onCompletar()" title="Completar">
+                ✓ Completar
+            </button>
+            <button type="button" class="btn-descartar" (click)="onCancelar()" title="Descartar">
+                ✕ Descartar
+            </button>
+        </div>
+    }
+
+    <div class="spell-card-actions">
+        <button type="button" class="btn-editar" (click)="onEditar()">✏️ Editar</button>
+        <button type="button" class="btn-eliminar" (click)="onEliminar()">🗑️ Eliminar</button>
+    </div>
 </article>

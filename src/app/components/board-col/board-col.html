@@ -7,8 +7,14 @@
 
     <div class="col-cards">
         @for (tarea of tareas; track tarea.id) {
-            <app-tarea-card [tarea]="tarea" />
-            <p>{{tarea.titulo}}</p>
+            <app-tarea-card
+                [tarea]="tarea"
+                [mostrarPropietario]="mostrarPropietario"
+                (editar)="editar.emit($event)"
+                (eliminar)="eliminar.emit($event)"
+                (completar)="completar.emit($event)"
+                (cancelar)="cancelar.emit($event)"
+                (reabrir)="reabrir.emit($event)" />
         }
         @if (tareas.length === 0) {
             <p class="col-empty">EL pergamino esta en blanco...</p>

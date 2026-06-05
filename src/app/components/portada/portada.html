@@ -1,21 +1,121 @@
 <app-grimoire-header />
 
+<div class="Crear-Tarea">
+  <button class="btn-CrearTarea" (click)="nuevatarea_abrir()">✦ Invocar Nuevo Hechizo</button>
+  @if (auth.esAdmin()) {
+    <span class="admin-badge">👑 Modo Admin: viendo todas las tareas</span>
+  }
+
+   @if (modelAbierto()) {
+    <div class="overlay" (click)="nuevatarea_cerrar()">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <button class="cerrar" type="button" (click)="nuevatarea_cerrar()">✕</button>
+
+        <div class="modal-header">
+          <span class="modal-rune">{{ modoEdicion() ? '✎' : '✦' }}</span>
+          <h2>{{ modoEdicion() ? 'Reescribir Hechizo' : 'Invocar Nuevo Hechizo' }}</h2>
+          <p class="modal-subtitle">
+            {{ modoEdicion() ? 'Modifica las runas del pergamino' : 'Plasma tu voluntad en el pergamino' }}
+          </p>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" class="form-grimoire">
+
+          <div class="form-group">
+            <label for="titulo">⚜ Nombre del Hechizo</label>
+            <input
+              id="titulo"
+              type="text"
+              [(ngModel)]="nuevaTarea.titulo"
+              name="titulo"
+              placeholder="Ej: Estudiar arcanos antiguos..."
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="descrip">✒ Descripción Arcana</label>
+            <textarea
+              id="descrip"
+              [(ngModel)]="nuevaTarea.descripcion"
+              name="Descrip"
+              placeholder="Detalla los componentes del ritual..."
+              rows="3"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fecha">🜂 Día del Conjuro</label>
+              <input
+                id="fecha"
+                type="date"
+                [(ngModel)]="nuevaTarea.FechaLimite"
+                name="FechaLimite"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="tipo">🜃 Naturaleza</label>
+              <select
+                id="tipo"
+                [(ngModel)]="nuevaTarea.TipoTarea"
+                name="TipoTarea"
+                [disabled]="modoEdicion()">
+                <option value="Simple">✦ Simple</option>
+                <option value="Urgente">⚠ Urgente</option>
+                <option value="Pomodoro">⏱ Pomodoro</option>
+                <option value="Recurrente">⟳ Recurrente</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-cancelar" (click)="nuevatarea_cerrar()">
+              Desvanecer
+            </button>
+            <button type="submit" class="btn-confirmar">
+              {{ modoEdicion() ? '✎ Reescribir' : '✦ Invocar' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+   }
+</div>
+
 <div class="board">
   <app-board-col
     titulo="Hechizos activos"
     icono="🜁"
     tipo="activa"
-    [tareas]="tareaService.pendientes()" />
+    [tareas]="tareaService.pendientes()"
+    [mostrarPropietario]="auth.esAdmin()"
+    (editar)="onEditarTarea($event)"
+    (eliminar)="onEliminarTarea($event)"
+    (completar)="onCompletarTarea($event)"
+    (cancelar)="onCancelarTarea($event)"
+    (reabrir)="onReabrirTarea($event)" />
 
   <app-board-col
     titulo="Hechizos sellados"
     icono="✦"
     tipo="completada"
-    [tareas]="tareaService.completadas()" />
+    [tareas]="tareaService.completadas()"
+    [mostrarPropietario]="auth.esAdmin()"
+    (editar)="onEditarTarea($event)"
+    (eliminar)="onEliminarTarea($event)"
+    (completar)="onCompletarTarea($event)"
+    (cancelar)="onCancelarTarea($event)"
+    (reabrir)="onReabrirTarea($event)" />
 
   <app-board-col
     titulo="Hechizos rotos"
     icono="⚠"
     tipo="cancelada"
-    [tareas]="tareaService.canceladas()" />
+    [tareas]="tareaService.canceladas()"
+    [mostrarPropietario]="auth.esAdmin()"
+    (editar)="onEditarTarea($event)"
+    (eliminar)="onEliminarTarea($event)"
+    (completar)="onCompletarTarea($event)"
+    (cancelar)="onCancelarTarea($event)"
+    (reabrir)="onReabrirTarea($event)" />
 </div>

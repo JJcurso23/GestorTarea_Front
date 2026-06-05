@@ -4,6 +4,13 @@
   border-radius: 8px;
   padding: 16px;
   position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.spell-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
 .spell-card-type {
@@ -68,4 +75,196 @@
 }
 .badge-urgente {
   background: rgba(139, 32, 32, 0.1); color: var(--danger); border-color: var(--danger);
+}
+.badge-vencida {
+  background: rgba(80, 80, 80, 0.15); color: #444; border-color: #888;
+}
+
+.spell-card-owner {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  color: var(--gold2);
+  margin: 4px 0 8px 0;
+  letter-spacing: 1px;
+}
+
+/* ============= URGENTE: estilo distintivo ============= */
+.spell-card.is-urgente {
+  border: 1.5px solid var(--danger);
+  background:
+    linear-gradient(135deg, rgba(139, 32, 32, 0.08), transparent 60%),
+    var(--parch);
+  box-shadow:
+    0 0 0 1px rgba(139, 32, 32, 0.15),
+    0 4px 14px rgba(139, 32, 32, 0.18);
+  animation: urgentPulse 2.5s ease-in-out infinite;
+}
+
+.spell-card.is-urgente:hover {
+  box-shadow:
+    0 0 0 1px rgba(139, 32, 32, 0.25),
+    0 8px 22px rgba(139, 32, 32, 0.3);
+}
+
+.spell-card.is-urgente .spell-card-type {
+  color: var(--danger);
+}
+
+.spell-card.is-urgente .spell-card-title {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* La cinta diagonal — anclada arriba-derecha pero contenida dentro de la tarjeta */
+.urgent-flag {
+  position: absolute;
+  top: 14px;
+  right: -34px;
+  transform: rotate(38deg);
+  transform-origin: center;
+  background: var(--danger);
+  color: var(--parch);
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 38px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes urgentPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(139, 32, 32, 0.15),
+      0 4px 14px rgba(139, 32, 32, 0.18);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px rgba(139, 32, 32, 0.3),
+      0 4px 20px rgba(139, 32, 32, 0.35);
+  }
+}
+
+/* Tareas en estado terminal: tono apagado */
+.spell-card.is-terminal {
+  opacity: 0.78;
+}
+
+.spell-card.is-terminal:hover {
+  opacity: 1;
+}
+
+/* ============= Rueda para reabrir (solo en tareas terminales) ============= */
+.reopen-wheel {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--parch), var(--parch2));
+  border: 1.5px solid var(--gold);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 2px rgba(212, 175, 106, 0.25);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.25s,
+              background 0.25s;
+  z-index: 2;
+}
+
+.reopen-wheel__icon {
+  display: inline-block;
+  color: var(--gold);
+  font-weight: 700;
+  transition: color 0.25s;
+}
+
+.reopen-wheel:hover {
+  transform: rotate(-180deg) scale(1.08);
+  background: radial-gradient(circle at 30% 30%, var(--gold2), var(--gold));
+  box-shadow:
+    0 4px 14px rgba(184, 149, 58, 0.5),
+    inset 0 0 0 2px rgba(245, 240, 232, 0.4);
+}
+
+.reopen-wheel:hover .reopen-wheel__icon {
+  color: var(--ink);
+}
+
+.reopen-wheel:active {
+  transform: rotate(-360deg) scale(0.95);
+  transition-duration: 0.6s;
+}
+
+/* ============= Acciones ============= */
+.spell-card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 0.5px dashed var(--gold2);
+}
+
+.spell-card-actions--primary {
+  border-top: 0.5px solid var(--gold2);
+  padding-top: 10px;
+  margin-top: 12px;
+}
+
+.spell-card-actions button {
+  flex: 1;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  border: 0.5px solid var(--gold2);
+  background: transparent;
+  color: var(--ink);
+  transition: all 0.18s;
+}
+
+.btn-completar {
+  border-color: #6aaa6a !important;
+  color: #2a5a2a !important;
+  background: rgba(106, 170, 106, 0.08) !important;
+}
+
+.btn-completar:hover {
+  background: #2a5a2a !important;
+  color: var(--parch) !important;
+  transform: translateY(-1px);
+}
+
+.btn-descartar {
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+  background: rgba(139, 32, 32, 0.06) !important;
+}
+
+.btn-descartar:hover {
+  background: var(--danger) !important;
+  color: var(--parch) !important;
+  transform: translateY(-1px);
+}
+
+.spell-card-actions .btn-editar:hover {
+  background: rgba(168, 196, 212, 0.3);
+}
+
+.spell-card-actions .btn-eliminar:hover {
+  background: rgba(139, 32, 32, 0.15);
+  color: var(--danger);
 }

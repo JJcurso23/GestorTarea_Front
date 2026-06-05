@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { TareaDto } from '../../models/tarea.model';
 import { TareaCard } from '../tarea-card/tarea-card';
 
@@ -14,4 +14,10 @@ export class BoardCol {
   @Input() icono: string = '✦';
   @Input() tareas: TareaDto[] = [];
   @Input() tipo: 'activa' | 'completada' | 'cancelada' = 'activa';
+  @Input() mostrarPropietario = false;
+  @Output() editar = new EventEmitter<TareaDto>();
+  @Output() eliminar = new EventEmitter<number>();
+  @Output() completar = new EventEmitter<number>();
+  @Output() cancelar = new EventEmitter<number>();
+  @Output() reabrir = new EventEmitter<number>();
 }
