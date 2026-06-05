@@ -21,6 +21,13 @@ export class AuthService {
     private router = inject(Router);
 
     private platformId = inject(PLATFORM_ID)
+
+    tokenEstaVencido(): boolean {
+        const payload = this.payload();
+        if (!payload) return true;
+        // payload.exp está en segundos, Date.now() en milisegundos
+        return payload.exp * 1000 < Date.now();
+    }
     private _token = signal<string | null>(
         isPlatformBrowser(this.platformId) ? localStorage.getItem('token') : null
     );
