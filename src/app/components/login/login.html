@@ -1,77 +1,116 @@
 <div class="Capa-Base">
-    <!-- <div class="ink-gradients"></div>
+    <svg class="circulo-magico" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
 
-    <div class="paper-texture"></div> -->
-    <svg class="circulo-magico" viewBox=" 0 0 500 500" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="250" cy="250" r="240" pathLength="100"/>
-        <circle cx="250" cy="250" r="225" pathLength="100"/>
+        <!-- Definimos un path circular invisible para alinear las runas a lo largo de él -->
+        <defs>
+            <path id="anilloRunas" d="M 250,250 m -195,0 a 195,195 0 1,1 390,0 a 195,195 0 1,1 -390,0" />
+        </defs>
 
-        <polygon points="250,25 475,250 250,475 25,250" pathLength="100"/>
-        <polygon points="91,91 409,91 409,409 91,409" pathLength="100"/>
+        <!-- Anillo exterior, doble línea -->
+        <circle class="ring ring--outer" cx="250" cy="250" r="240" pathLength="100" />
+        <circle class="ring ring--outer2" cx="250" cy="250" r="232" pathLength="100" />
 
-        <circle cx="250" cy="250" r="120" pathLength="100"/>
-        <circle cx="250" cy="250" r="60" pathLength="100"/>
+        <!-- Estrella de 8 puntas (dos cuadrados rotados) -->
+        <polygon class="star" points="250,40 460,250 250,460 40,250" pathLength="100" />
+        <polygon class="star" points="100,100 400,100 400,400 100,400" pathLength="100" />
 
-        <circle cx="120" cy="120" r="20" pathLength="100"/>
-        <circle cx="380" cy="120" r="20" pathLength="100"/>
+        <!-- Anillo medio donde van las runas -->
+        <circle class="ring ring--rune" cx="250" cy="250" r="200" pathLength="100" />
+        <circle class="ring ring--rune" cx="250" cy="250" r="178" pathLength="100" />
 
-        <circle cx="120" cy="380" r="20" pathLength="100"/>
-        <circle cx="380" cy="380" r="20" pathLength="100"/>
+        <!-- Texto rúnico alrededor del anillo -->
+        <text class="rune-text" font-size="10" letter-spacing="6">
+            <textPath href="#anilloRunas" startOffset="0">
+                ✦ ⟁ ✧ ✦ ⟁ ✧ ✦ ⟁ ✧ ✦ ⟁ ✧ ✦ ⟁ ✧ ✦ ⟁ ✧ ✦ ⟁ ✧ ✦ ⟁ ✧
+            </textPath>
+        </text>
 
-        <line x1="250" y1="25" x2="250" y2="475" pathLength="100"/>
-        <line x1="25" y1="250" x2="475" y2="250" pathLength="100"/>
+        <!-- Hexagrama interior -->
+        <polygon class="hex" points="250,120 363,185 363,315 250,380 137,315 137,185" pathLength="100" />
+        <polygon class="hex" points="250,150 350,200 350,300 250,350 150,300 150,200" pathLength="100" />
 
-        <line x1="120" y1="100" x2="120" y2="135" pathLength="100"/>
-        <line x1="108" y1="116" x2="115" y2="135" pathLength="100"/>
-        <line x1="132" y1="116" x2="125" y2="135" pathLength="100"/>
-        
-        <polygon points="370,130 375,105 380,130 385,105 390,130" pathLength="100"/>
-        <polygon points="105,380 120,360 135,380 120,400" pathLength="100"/>
-        <!-- <polygon points="370,385 380,395 380,365 390,370" pathLength="100"/> -->
-        <polyline points="370,385 380,395 380,365 390,370" fill="none"/>
-        <path 
-            d="M 250,375 C 240,385 260,395 250,405" 
-            fill="none" 
-            stroke="black" 
-            stroke-width="2" 
-        />
-        <path 
-            d="M 255,375 C 245,385 265,395 255,405" 
-            fill="none" 
-            stroke="black" 
-            stroke-width="2" 
-        />
+        <!-- Triángulos enfrentados (sello arcano) -->
+        <polygon class="tri" points="250,150 350,320 150,320" pathLength="100" />
+        <polygon class="tri" points="250,350 150,180 350,180" pathLength="100" />
 
-        
+        <!-- Círculo central pequeño -->
+        <circle class="ring ring--center" cx="250" cy="250" r="50" pathLength="100" />
+        <circle class="ring ring--center" cx="250" cy="250" r="32" pathLength="100" />
+        <circle class="dot-center" cx="250" cy="250" r="3" />
 
+        <!-- Marcadores cardinales (puntos de luz en los 4 ejes) -->
+        <circle class="dot" cx="250" cy="50"  r="2.5" />
+        <circle class="dot" cx="450" cy="250" r="2.5" />
+        <circle class="dot" cx="250" cy="450" r="2.5" />
+        <circle class="dot" cx="50"  cy="250" r="2.5" />
+
+        <!-- Marcadores diagonales -->
+        <circle class="dot dot--small" cx="109" cy="109" r="1.8" />
+        <circle class="dot dot--small" cx="391" cy="109" r="1.8" />
+        <circle class="dot dot--small" cx="391" cy="391" r="1.8" />
+        <circle class="dot dot--small" cx="109" cy="391" r="1.8" />
     </svg>
-
 </div>
 
 <div class="login-viewport">
     <div class="tarjeta-login">
-        <h2>Gestor de Tareas</h2>
-        <div class="grupo-campo">
-            <label for="email">Correo Electronico</label>
-            <input 
-                type="text" 
-                id="email" 
-                name="email" 
-                [(ngModel)]="credenciales.email" 
-                placeholder="tu@correo.com"/>
+
+        <!-- Esquinas decorativas -->
+        <span class="corner corner--tl">✦</span>
+        <span class="corner corner--tr">✦</span>
+        <span class="corner corner--bl">✦</span>
+        <span class="corner corner--br">✦</span>
+
+        <div class="login-header">
+            <div class="login-rune">⚜</div>
+            <h2>Gestor de Hechizos</h2>
+            <p class="login-subtitle">Pronuncia tus credenciales para acceder al grimorio</p>
+            <div class="login-divider">
+                <span class="login-divider__line"></span>
+                <span class="login-divider__rune">✧</span>
+                <span class="login-divider__line"></span>
+            </div>
         </div>
 
-        <div class="grupo-contrase">
-            <label for="password">Contraseña</label>
-            <input 
-                type="password"
-                id="password"
-                name="password"
-                [(ngModel)]="credenciales.password"
-                placeholder="Contraseña"/>
-        </div>
-        
-        <button type="button" class="btn-magico" (click)="alEntrar()">
-            Claridad</button>
+        @if (errorMensaje()) {
+            <div class="login-error">⚠ {{ errorMensaje() }}</div>
+        }
+
+        <form class="login-form" (ngSubmit)="alEntrar()">
+            <div class="grupo-campo">
+                <label for="email">⚜ Correo Arcano</label>
+                <input
+                    type="text"
+                    id="email"
+                    name="email"
+                    [(ngModel)]="credenciales.email"
+                    placeholder="hechicero@grimorio.com"
+                    autocomplete="email"
+                    [disabled]="cargando()" />
+            </div>
+
+            <div class="grupo-campo">
+                <label for="password">✒ Palabra Secreta</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    [(ngModel)]="credenciales.password"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                    [disabled]="cargando()" />
+            </div>
+
+            <button
+                type="submit"
+                class="btn-magico"
+                [disabled]="cargando()">
+                @if (cargando()) {
+                    <span class="spinner-rune">✦</span> Invocando...
+                } @else {
+                    ✦ Claridad
+                }
+            </button>
+        </form>
     </div>
 </div>
