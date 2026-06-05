@@ -299,6 +299,15 @@
     cursor: not-allowed;
 }
 
+.form-hint {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 11px;
+    font-style: italic;
+    color: var(--ink);
+    opacity: 0.55;
+    margin-top: -2px;
+}
+
 /* ============= Botones del formulario ============= */
 .form-actions {
     display: flex;

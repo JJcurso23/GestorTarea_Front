@@ -1,14 +1,23 @@
-import {Injectable, computed, inject, signal} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { TareaDto } from '../models/tarea.model';
 import { AuthService } from './auth.service';
 import { catchError, of, tap } from 'rxjs';
 
+/** Payload comun para crear/editar tareas. */
+export interface TareaInputDto {
+    titulo: string;
+    descripcion: string;
+    tipoTarea: string;
+    fechaLimite: Date;
+    estado: string;
+    /** Pomodoro: minutos por sesion */
+    duracionMinutos?: number;
+    /** Recurrente: dias entre repeticiones */
+    intervaloDias?: number;
+}
 
-@Injectable({
-    providedIn: 'root',
-})
-
+@Injectable({ providedIn: 'root' })
 export class TareaService {
     private http = inject(HttpClient);
     private auth = inject(AuthService);
@@ -20,23 +29,22 @@ export class TareaService {
 
     pendientes = computed(() =>
         this.tareas()
-        .filter(t => t.estado === 'Pendiente' || t.estado === 'EnProgreso')
-        .sort((a,b) =>
-            new Date(a.fechaLimite).getTime() - new Date(b.fechaLimite).getTime())
+            .filter(t => t.estado === 'Pendiente' || t.estado === 'EnProgreso')
+            .sort((a, b) =>
+                new Date(a.fechaLimite).getTime() - new Date(b.fechaLimite).getTime())
     );
     completadas = computed(() =>
         this.tareas()
-        .filter(t => t.estado === 'Completada')
-        .sort((a,b) =>
-            new Date(a.fechaLimite).getTime() - new Date(b.fechaLimite).getTime())
+            .filter(t => t.estado === 'Completada')
+            .sort((a, b) =>
+                new Date(a.fechaLimite).getTime() - new Date(b.fechaLimite).getTime())
     );
     canceladas = computed(() =>
         this.tareas()
-        .filter(t => t.estado === 'Cancelada' || t.estado === 'Vencida')
-        .sort((a,b) =>
-            new Date(a.fechaLimite).getTime() - new Date(b.fechaLimite).getTime())
+            .filter(t => t.estado === 'Cancelada' || t.estado === 'Vencida')
+            .sort((a, b) =>
+                new Date(a.fechaLimite).getTime() - new Date(b.fechaLimite).getTime())
     );
-
 
     cargarTareas(): void {
         this.cargando.set(true);
@@ -53,9 +61,8 @@ export class TareaService {
         });
     }
 
-    crearTarea(dto: { titulo: string; descripcion: string;
-         tipoTarea: string; fechaLimite: Date; estado: string }) {
-        return this.http.post(this.apiUrl, dto, {responseType: 'text'}).pipe(
+    crearTarea(dto: TareaInputDto) {
+        return this.http.post(this.apiUrl, dto, { responseType: 'text' }).pipe(
             tap(() => this.cargarTareas()),
             catchError(err => {
                 console.error('Error al crear tarea:', err);
@@ -64,8 +71,7 @@ export class TareaService {
         );
     }
 
-    actualizarTarea(id: number, dto: { titulo: string; descripcion: string;
-         tipoTarea: string; fechaLimite: Date; estado: string }) {
+    actualizarTarea(id: number, dto: TareaInputDto) {
         return this.http.put(`${this.apiUrl}/${id}`, dto).pipe(
             tap(() => this.cargarTareas()),
             catchError(err => {
@@ -110,6 +116,28 @@ export class TareaService {
             tap(() => this.cargarTareas()),
             catchError(err => {
                 console.error('Error al eliminar tarea:', err);
+                return of(null);
+            })
+        );
+    }
+
+    // --- Pomodoro ---
+
+    iniciarPomodoro(id: number) {
+        return this.http.post(`${this.apiUrl}/${id}/pomodoro/iniciar`, {}).pipe(
+            tap(() => this.cargarTareas()),
+            catchError(err => {
+                console.error('Error al iniciar pomodoro:', err);
+                return of(null);
+            })
+        );
+    }
+
+    completarSesionPomodoro(id: number) {
+        return this.http.post(`${this.apiUrl}/${id}/pomodoro/completar-sesion`, {}).pipe(
+            tap(() => this.cargarTareas()),
+            catchError(err => {
+                console.error('Error al completar sesion pomodoro:', err);
                 return of(null);
             })
         );

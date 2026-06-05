@@ -20,4 +20,6 @@ export class BoardCol {
   @Output() completar = new EventEmitter<number>();
   @Output() cancelar = new EventEmitter<number>();
   @Output() reabrir = new EventEmitter<number>();
+  @Output() iniciarPomodoro = new EventEmitter<number>();
+  @Output() completarSesion = new EventEmitter<number>();
 }

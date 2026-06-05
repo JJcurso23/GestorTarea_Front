@@ -6,13 +6,32 @@ import { AuthService } from '../../services/auth.service';
 import { TareaDto } from '../../models/tarea.model';
 import { FormsModule } from '@angular/forms';
 
+interface FormularioTarea {
+  titulo: string;
+  descripcion: string;
+  TipoTarea: string;
+  FechaLimite: string;
+  Estado: string;
+  DuracionMinutos: number;
+  IntervaloDias: number;
+}
+
+const FORMULARIO_VACIO: FormularioTarea = {
+  titulo: '',
+  descripcion: '',
+  TipoTarea: 'Simple',
+  FechaLimite: '',
+  Estado: 'Pendiente',
+  DuracionMinutos: 25,
+  IntervaloDias: 1,
+};
+
 @Component({
   selector: 'app-portada',
   imports: [GrimoireHeader, BoardCol, FormsModule],
   templateUrl: './portada.html',
   styleUrl: './portada.css',
 })
-
 export class Portada {
   modelAbierto = signal(false);
   modoEdicion = signal(false);
@@ -21,13 +40,7 @@ export class Portada {
   tareaService = inject(TareaService);
   auth = inject(AuthService);
 
-  nuevaTarea = {
-    titulo: '',
-    descripcion: '',
-    TipoTarea: 'Simple',
-    FechaLimite: '',
-    Estado: 'Pendiente'
-  };
+  nuevaTarea: FormularioTarea = { ...FORMULARIO_VACIO };
 
   ngOnInit() {
     this.tareaService.cargarTareas();
@@ -39,7 +52,9 @@ export class Portada {
       descripcion: this.nuevaTarea.descripcion,
       tipoTarea: this.nuevaTarea.TipoTarea,
       fechaLimite: new Date(this.nuevaTarea.FechaLimite),
-      estado: this.nuevaTarea.Estado
+      estado: this.nuevaTarea.Estado,
+      duracionMinutos: this.nuevaTarea.TipoTarea === 'Pomodoro' ? this.nuevaTarea.DuracionMinutos : undefined,
+      intervaloDias: this.nuevaTarea.TipoTarea === 'Recurrente' ? this.nuevaTarea.IntervaloDias : undefined,
     };
 
     const id = this.tareaEditandoId();
@@ -59,56 +74,40 @@ export class Portada {
     this.nuevaTarea = {
       titulo: tarea.titulo,
       descripcion: tarea.descripcion ?? '',
-      TipoTarea: tarea.tipoTarea,
+      TipoTarea: this.normalizarTipo(tarea.tipoTarea),
       FechaLimite: tarea.fechaLimite ? tarea.fechaLimite.substring(0, 10) : '',
-      Estado: tarea.estado
+      Estado: tarea.estado,
+      DuracionMinutos: tarea.duracionMinutos ?? 25,
+      IntervaloDias: tarea.intervaloDias ?? 1,
     };
     this.modelAbierto.set(true);
   }
 
-  onEliminarTarea(id: number) {
-    this.tareaService.eliminarTarea(id).subscribe();
+  /** El back devuelve "TareaSimple", "TareaPomodoro"... el form usa "Simple", "Pomodoro". */
+  private normalizarTipo(tipo: string): string {
+    return tipo?.startsWith('Tarea') ? tipo.substring(5) : tipo;
   }
 
-  onCompletarTarea(id: number) {
-    this.tareaService.completarTarea(id).subscribe();
-  }
-
-  onCancelarTarea(id: number) {
-    this.tareaService.cancelarTarea(id).subscribe();
-  }
-
-  onReabrirTarea(id: number) {
-    this.tareaService.reabrirTarea(id).subscribe();
-  }
+  onEliminarTarea(id: number) { this.tareaService.eliminarTarea(id).subscribe(); }
+  onCompletarTarea(id: number) { this.tareaService.completarTarea(id).subscribe(); }
+  onCancelarTarea(id: number) { this.tareaService.cancelarTarea(id).subscribe(); }
+  onReabrirTarea(id: number) { this.tareaService.reabrirTarea(id).subscribe(); }
+  onIniciarPomodoro(id: number) { this.tareaService.iniciarPomodoro(id).subscribe(); }
+  onCompletarSesionPomodoro(id: number) { this.tareaService.completarSesionPomodoro(id).subscribe(); }
 
   nuevatarea_abrir() {
     this.modoEdicion.set(false);
     this.tareaEditandoId.set(null);
-    this.nuevaTarea = {
-      titulo: '',
-      descripcion: '',
-      TipoTarea: 'Simple',
-      FechaLimite: '',
-      Estado: 'Pendiente'
-    };
+    this.nuevaTarea = { ...FORMULARIO_VACIO };
     this.modelAbierto.set(true);
   }
 
-  nuevatarea_cerrar() {
-    this.cerrarModal();
-  }
+  nuevatarea_cerrar() { this.cerrarModal(); }
 
   private cerrarModal() {
     this.modelAbierto.set(false);
     this.modoEdicion.set(false);
     this.tareaEditandoId.set(null);
-    this.nuevaTarea = {
-      titulo: '',
-      descripcion: '',
-      TipoTarea: 'Simple',
-      FechaLimite: '',
-      Estado: 'Pendiente'
-    };
+    this.nuevaTarea = { ...FORMULARIO_VACIO };
   }
 }

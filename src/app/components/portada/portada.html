@@ -68,6 +68,36 @@
             </div>
           </div>
 
+          @if (nuevaTarea.TipoTarea === 'Pomodoro') {
+            <div class="form-group">
+              <label for="duracion">⏱ Minutos de concentración</label>
+              <input
+                id="duracion"
+                type="number"
+                min="1"
+                max="180"
+                [(ngModel)]="nuevaTarea.DuracionMinutos"
+                name="DuracionMinutos"
+                placeholder="25">
+              <span class="form-hint">Duración de cada sesión de pomodoro.</span>
+            </div>
+          }
+
+          @if (nuevaTarea.TipoTarea === 'Recurrente') {
+            <div class="form-group">
+              <label for="intervalo">⟳ Repetir cada (días)</label>
+              <input
+                id="intervalo"
+                type="number"
+                min="1"
+                max="365"
+                [(ngModel)]="nuevaTarea.IntervaloDias"
+                name="IntervaloDias"
+                placeholder="1">
+              <span class="form-hint">Cuando completes esta tarea, se generará automáticamente la siguiente con esta cadencia.</span>
+            </div>
+          }
+
           <div class="form-actions">
             <button type="button" class="btn-cancelar" (click)="nuevatarea_cerrar()">
               Desvanecer
@@ -93,7 +123,9 @@
     (eliminar)="onEliminarTarea($event)"
     (completar)="onCompletarTarea($event)"
     (cancelar)="onCancelarTarea($event)"
-    (reabrir)="onReabrirTarea($event)" />
+    (reabrir)="onReabrirTarea($event)"
+    (iniciarPomodoro)="onIniciarPomodoro($event)"
+    (completarSesion)="onCompletarSesionPomodoro($event)" />
 
   <app-board-col
     titulo="Hechizos sellados"
@@ -105,7 +137,9 @@
     (eliminar)="onEliminarTarea($event)"
     (completar)="onCompletarTarea($event)"
     (cancelar)="onCancelarTarea($event)"
-    (reabrir)="onReabrirTarea($event)" />
+    (reabrir)="onReabrirTarea($event)"
+    (iniciarPomodoro)="onIniciarPomodoro($event)"
+    (completarSesion)="onCompletarSesionPomodoro($event)" />
 
   <app-board-col
     titulo="Hechizos rotos"
@@ -117,5 +151,7 @@
     (eliminar)="onEliminarTarea($event)"
     (completar)="onCompletarTarea($event)"
     (cancelar)="onCancelarTarea($event)"
-    (reabrir)="onReabrirTarea($event)" />
+    (reabrir)="onReabrirTarea($event)"
+    (iniciarPomodoro)="onIniciarPomodoro($event)"
+    (completarSesion)="onCompletarSesionPomodoro($event)" />
 </div>

@@ -14,7 +14,9 @@
                 (eliminar)="eliminar.emit($event)"
                 (completar)="completar.emit($event)"
                 (cancelar)="cancelar.emit($event)"
-                (reabrir)="reabrir.emit($event)" />
+                (reabrir)="reabrir.emit($event)"
+                (iniciarPomodoro)="iniciarPomodoro.emit($event)"
+                (completarSesion)="completarSesion.emit($event)" />
         }
         @if (tareas.length === 0) {
             <p class="col-empty">EL pergamino esta en blanco...</p>

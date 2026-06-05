@@ -22,8 +22,56 @@
         <p class="spell-card-desc">{{tarea.descripcion}}</p>
     }
     @if (mostrarPropietario) {
-        <p class="spell-card-owner">👤 Usuario #{{tarea.usuarioID}}</p>
+        <p class="spell-card-owner">
+            👤 {{ tarea.usuarioNombre || ('Usuario #' + tarea.usuarioID) }}
+        </p>
     }
+
+    <!-- ====== Bloque especifico para Recurrente ====== -->
+    @if (esRecurrente && tarea.intervaloDias) {
+        <div class="recurrente-info">
+            ⟳ Se repite cada
+            <strong>{{tarea.intervaloDias}}</strong>
+            {{tarea.intervaloDias === 1 ? 'día' : 'días'}}
+        </div>
+    }
+
+    <!-- ====== Bloque especifico para Pomodoro ====== -->
+    @if (esPomodoro && !esTerminal) {
+        <div class="pomodoro-box">
+            @if (pomodoroActivo) {
+                <div class="pomodoro-ring" [class.is-finished]="sesionTerminada">
+                    <div class="pomodoro-ring__progress"
+                         [style.--progreso]="porcentajeProgreso + '%'"></div>
+                    <div class="pomodoro-ring__time">
+                        @if (sesionTerminada) {
+                            <span class="pomodoro-time-up">¡Tiempo!</span>
+                        } @else {
+                            {{tiempoFormateado}}
+                        }
+                    </div>
+                </div>
+                @if (sesionTerminada) {
+                    <button type="button" class="btn-pomodoro btn-pomodoro--ok" (click)="onCompletarSesion()">
+                        ✓ Registrar sesión
+                    </button>
+                } @else {
+                    <p class="pomodoro-hint">Sesión en curso…</p>
+                }
+            } @else {
+                <div class="pomodoro-info">
+                    <span>⏱ {{tarea.duracionMinutos ?? 25}} min por sesión</span>
+                    <span class="pomodoro-info__sesiones">
+                        Sesiones: <strong>{{tarea.sesiones ?? 0}}</strong>
+                    </span>
+                </div>
+                <button type="button" class="btn-pomodoro" (click)="onIniciarPomodoro()">
+                    ▶ Iniciar sesión
+                </button>
+            }
+        </div>
+    }
+
     <div class="spell-card-footer">
         <span [class]="'spell-badge ' + getBadgeClass(tarea.estado)">
             {{tarea.estado}}
